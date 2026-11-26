@@ -257,8 +257,8 @@
       if(!productCard) return;
       const image = event.target.closest(".product-image");
       if(!image) return;
-      const productName = productCard.querySelector("h3").textContent;
-      const product = products.find(p=>p.name === productName);
+      const productId = Number(productCard.dataset.productId);
+      const product = products.find(p=>p.id === productId);
       if(product) openGallery(product);
     });
 
@@ -289,7 +289,7 @@
 
     function renderProducts(filter="Todos"){
       productsEl.innerHTML = products.filter(p=>filter==="Todos"||p.category===filter).map(p=>`
-        <article class="product">
+        <article class="product" data-product-id="${p.id}">
           <div class="product-image"><img src="${(p.images && p.images[0]) || p.image}" alt="${p.name}" loading="lazy"><span class="product-tag">${p.tag}</span></div>
           <div class="product-info"><div><h3>${p.name}</h3><p>${p.detail}</p><p style="margin-top:8px;color:#111;font-weight:700">${formatPrice(p.price)}</p></div>
           <button class="add" onclick="addToCart(${p.id})">Añadir +</button></div>
