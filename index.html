@@ -62,29 +62,33 @@
     .checkout{background:var(--pink);border:1px solid var(--ink);padding:15px;font:11px "DM Mono",monospace;text-transform:uppercase}.empty{font:12px "DM Mono",monospace;color:#666}
     .shade{position:fixed;inset:0;background:#0008;z-index:9;opacity:0;pointer-events:none;transition:.3s}.shade.show{opacity:1;pointer-events:auto}
 
-    /* Galería de fotografías de cada producto */
+    /* Experiencia editorial de producto */
     .product-image{cursor:zoom-in}
-    .image-lightbox{position:fixed;inset:0;z-index:30;background:#000e;display:none;align-items:center;justify-content:center;padding:65px 24px 55px}
-    .image-lightbox.open{display:flex}
-    .gallery-content{width:min(100%,1050px);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px}
-    .gallery-stage{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:min(68vh,720px);min-height:220px}
-    .gallery-stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;background:var(--product-bg);box-shadow:0 12px 50px #0008}
-    .gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:1px solid white;background:#111;color:white;font-size:27px;line-height:1}
-    .gallery-prev{left:8px}.gallery-next{right:8px}
-    .lightbox-close{position:absolute;top:18px;right:20px;width:44px;height:44px;border:1px solid white;background:#111;color:white;font-size:28px;line-height:1}
-    .gallery-thumbnails{display:flex;justify-content:center;gap:9px;max-width:100%;overflow-x:auto;padding:4px 2px 8px}
-    .gallery-thumb{width:62px;height:62px;flex:0 0 62px;padding:0;border:2px solid transparent;background:#222;opacity:.7;overflow:hidden}
-    .gallery-thumb.active{border-color:var(--lime);opacity:1}
-    .gallery-thumb img{width:100%;height:100%;object-fit:cover}
-    .gallery-caption{color:white;text-align:center;font:10px "DM Mono",monospace;text-transform:uppercase}
-    .lightbox-hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:white;font:10px "DM Mono",monospace;text-transform:uppercase}
-    @media(max-width:600px){
-      .image-lightbox{padding:65px 10px 55px}
-      .gallery-stage{height:58vh}
-      .gallery-arrow{width:36px;height:36px;font-size:22px}
-      .gallery-prev{left:2px}.gallery-next{right:2px}
-      .gallery-thumb{width:52px;height:52px;flex-basis:52px}
-    }
+    .product-detail{position:fixed;inset:0;z-index:30;background:var(--paper);display:none;overflow:auto}
+    .product-detail.open{display:block}
+    .detail-top{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--ink);padding:14px 4.5%;display:flex;justify-content:space-between;align-items:center}
+    .detail-top span{font:10px "DM Mono",monospace;text-transform:uppercase}
+    .detail-close{width:42px;height:42px;border:1px solid var(--ink);background:transparent;font-size:27px}
+    .detail-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:5vw;padding:35px 4.5% 70px;max-width:1500px;margin:auto}
+    .detail-gallery{display:grid;grid-template-columns:1.15fr .85fr;grid-auto-rows:minmax(180px,26vw);gap:10px;align-content:start}
+    .detail-photo{border:0;padding:0;background:#e7e2d8;overflow:hidden;cursor:zoom-in;min-height:0}
+    .detail-photo:first-child{grid-row:span 2}
+    .detail-photo img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .45s}
+    .detail-photo:hover img{transform:scale(1.025)}
+    .detail-photo:nth-child(4n){grid-column:span 2;max-height:420px}
+    .detail-info{position:sticky;top:90px;align-self:start;padding:20px 0}
+    .detail-info .micro{margin-bottom:22px}.detail-info h2{font-size:clamp(38px,5vw,70px);line-height:.9;margin:0 0 18px}
+    .detail-info p{line-height:1.5;max-width:360px}.detail-price{font-size:20px;font-weight:700;margin:25px 0}
+    .detail-add{width:100%;max-width:360px;background:var(--pink);border:1px solid var(--ink);padding:17px;font:11px "DM Mono",monospace;text-transform:uppercase}
+    .detail-add:hover{background:var(--lime)}
+    .detail-count{font:10px "DM Mono",monospace;text-transform:uppercase;margin-top:18px;color:#555}
+    .photo-viewer{position:fixed;inset:0;z-index:40;background:#080808f5;display:none;align-items:center;justify-content:center;padding:65px 20px}
+    .photo-viewer.open{display:flex}.photo-viewer img{max-width:90vw;max-height:82vh;object-fit:contain}
+    .viewer-close{position:absolute;right:20px;top:18px;width:44px;height:44px;background:#111;color:white;border:1px solid white;font-size:28px}
+    .viewer-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;background:#111;color:white;border:1px solid white;font-size:27px}
+    .viewer-prev{left:20px}.viewer-next{right:20px}
+    @media(max-width:760px){.detail-layout{grid-template-columns:1fr;gap:22px;padding:20px 5% 55px}.detail-gallery{grid-auto-rows:38vw}.detail-info{position:static;padding:10px 0}.detail-info h2{font-size:48px}}
+    @media(max-width:430px){.detail-gallery{gap:6px;grid-auto-rows:42vw}.detail-photo:first-child{grid-row:span 2}.viewer-prev{left:8px}.viewer-next{right:8px}}
     @media(max-width:760px){header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:space-between;gap:10px}.hero{grid-template-columns:1fr}.hero-copy{min-height:470px}.hero-image{min-height:420px}.categories{grid-template-columns:1fr 1fr}.category:nth-child(2){border-right:0}.category:nth-child(-n+2){border-bottom:1px solid var(--ink)}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.manifesto{grid-template-columns:1fr}.manifesto-copy{min-height:370px}.contact{align-items:start;flex-direction:column}}
     @media(max-width:430px){.section{padding:55px 5%}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-info{flex-direction:column}.add{align-self:flex-start}.hero-copy{padding:45px 7%}.hero-bottom p{font-size:13px}.round-link{width:75px;height:75px}}
   </style>
@@ -168,19 +172,13 @@
     <p class="micro">El precio y la disponibilidad se confirman por mensaje.</p>
   </aside>
 
-  <div class="image-lightbox" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Galería de imágenes del producto">
-    <button class="lightbox-close" id="lightbox-close" aria-label="Cerrar galería">×</button>
-    <div class="gallery-content">
-      <div class="gallery-stage">
-        <button class="gallery-arrow gallery-prev" id="gallery-prev" aria-label="Foto anterior">‹</button>
-        <img id="lightbox-image" src="" alt="">
-        <button class="gallery-arrow gallery-next" id="gallery-next" aria-label="Foto siguiente">›</button>
-      </div>
-      <div class="gallery-caption" id="gallery-caption"></div>
-      <div class="gallery-thumbnails" id="gallery-thumbnails" aria-label="Miniaturas del producto"></div>
+  <section class="product-detail" id="product-detail" role="dialog" aria-modal="true" aria-label="Detalle del producto">
+    <div class="detail-top"><span>VALAMADRE ✳ / DETALLE DE PIEZA</span><button class="detail-close" id="detail-close" aria-label="Cerrar">×</button></div>
+    <div class="detail-layout"><div class="detail-gallery" id="detail-gallery"></div>
+      <div class="detail-info"><div class="micro" id="detail-category"></div><h2 id="detail-name"></h2><p id="detail-description"></p><div class="detail-price" id="detail-price"></div><button class="detail-add" id="detail-add">Añadir a la bolsa ↗</button><div class="detail-count" id="detail-count"></div></div>
     </div>
-    <div class="lightbox-hint">Usa las flechas o las miniaturas · ESC para cerrar</div>
-  </div>
+  </section>
+  <div class="photo-viewer" id="photo-viewer" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button class="viewer-close" id="viewer-close" aria-label="Cerrar foto">×</button><button class="viewer-arrow viewer-prev" id="viewer-prev" aria-label="Foto anterior">‹</button><img id="viewer-image" src="" alt=""><button class="viewer-arrow viewer-next" id="viewer-next" aria-label="Foto siguiente">›</button></div>
 
   <script>
     // EDITA aquí nombres, categorías, descripciones e imágenes de tus productos.
@@ -198,9 +196,11 @@
       {id:7,name:"Gorro cielo",category:"Tejidos",detail:"Crochet · Azul y blanco",images:["assets/gorronube.jpg"],tag:"Tejido",price:60000},
       {id:8,name:"Mini porta-bricket",category:"Accesorios",detail:"Pequeños objetos tejidos",images:["assets/minibricket.png"],tag:"Pieza única",price:20000},
       {id:9,name:"Bolso Margarita",category:"Tejidos",detail:"Bolso cute",images:["assets/bolsone1.png"],tag:"Pieza única",price:80000},
-      {id:10,name:"Afiche No Parar",category:"Papelería",detail:"Bordado sobre papel / arte gráfico",images:["assets/NOPARARBORD.jpg"],tag:"Edición gráfica",price:250000},
-      {id:11,name:"Camisa Naranja",category:"Tejidos",detail:"Camisa tejida,técnica crochet",images:["assets/Caminara1.jpg","assets/Caminara2.jpg","assets/Caminara3.jpg"],tag:"Pieza única",price:250000},
-      {id:12,name:"Buckethat Fuego Rosa",category:"Tejidos",detail:"Crochet · Color negro con rosa",images:["assets/Buckfire1.jpg","assets/Buckfire2.jpg","assets/Buckfire3.jpg"],tag:"Tejido",price:80000},
+      {id:10,name:"Pasamontañas Pinkii",category:"Tejidos",detail:"Para ir a robar maticas",images:["assets/Pasamonrosa1.jgp","assets/Pasamonrosa2.jgp","assets/Pasamonrosa3.jgp"],tag:"MEGA SALE",price:50000},
+      {id:11,name:"Bolsa Maxi",category:"Accesorios",detail:"Tejido · Azul Turquesa",images:["assets/Tulazul1.jpg","assets/Tulazul2.jpg"],tag:"Hecho a mano y dolor",price:100000},
+      {id:12,name:"Afiche No Parar",category:"Papelería",detail:"Bordado sobre papel / arte gráfico",images:["assets/NOPARARBORD.jpg"],tag:"Edición gráfica",price:250000},
+      {id:13,name:"Buckethat Fuego Rosa",category:"Tejidos",detail:"Crochet · Color negro con rosa",images:["assets/buckfire1.jpg","assets/buckfire2.jpg","assets/buckfire3.jpg"],tag:"Tejido",price:80000},
+      {id:14,name:"Pasamontañas Maxi",category:"Tejidos",detail:"Ideal para mucho pelo",images:["assets/Pasamonrosamax1.jpg","assets/Pasamonrosamax2.jpg","assets/Pasamonrosamax3.jpg"],tag:"MEGA SALE",price:60000},
     ];
     let cart = [];
     const productsEl = document.getElementById("products");
@@ -209,75 +209,50 @@
     const panel = document.getElementById("cart-panel");
     const shade = document.getElementById("shade");
 
-    const lightbox = document.getElementById("image-lightbox");
-    const lightboxImage = document.getElementById("lightbox-image");
-    const galleryThumbnails = document.getElementById("gallery-thumbnails");
-    const galleryCaption = document.getElementById("gallery-caption");
+    const detail = document.getElementById("product-detail");
+    const detailGallery = document.getElementById("detail-gallery");
+    const photoViewer = document.getElementById("photo-viewer");
+    const viewerImage = document.getElementById("viewer-image");
+    let activeProduct = null;
     let activeGalleryImages = [];
     let activeGalleryIndex = 0;
-    let activeGalleryName = "";
-
-    function showGalleryImage(index){
-      if(!activeGalleryImages.length) return;
-      activeGalleryIndex = (index + activeGalleryImages.length) % activeGalleryImages.length;
-      const imagePath = activeGalleryImages[activeGalleryIndex];
-      lightboxImage.src = imagePath;
-      lightboxImage.alt = activeGalleryName + " - foto " + (activeGalleryIndex + 1);
-      galleryCaption.textContent = activeGalleryName + " · " + (activeGalleryIndex + 1) + " / " + activeGalleryImages.length;
-      galleryThumbnails.querySelectorAll(".gallery-thumb").forEach((button,i)=>{
-        button.classList.toggle("active",i === activeGalleryIndex);
-        button.setAttribute("aria-current",i === activeGalleryIndex ? "true" : "false");
-      });
-    }
 
     function openGallery(product){
-      activeGalleryImages = product.images || [product.image];
-      activeGalleryImages = activeGalleryImages.filter(Boolean);
-      activeGalleryIndex = 0;
-      activeGalleryName = product.name;
-      galleryThumbnails.innerHTML = activeGalleryImages.map((src,i)=>`
-        <button class="gallery-thumb${i===0 ? " active" : ""}" type="button" data-index="${i}" aria-label="Ver foto ${i+1}">
-          <img src="${src}" alt="" loading="lazy">
-        </button>`).join("");
-      showGalleryImage(0);
-      lightbox.classList.add("open");
+      activeProduct = product;
+      activeGalleryImages = (product.images || [product.image]).filter(Boolean);
+      document.getElementById("detail-category").textContent = product.category + " / " + (product.tag || "VALAMADRE");
+      document.getElementById("detail-name").textContent = product.name;
+      document.getElementById("detail-description").textContent = product.detail || "Pieza VALAMADRE hecha con intención.";
+      document.getElementById("detail-price").textContent = formatPrice(product.price);
+      document.getElementById("detail-count").textContent = activeGalleryImages.length + (activeGalleryImages.length === 1 ? " fotografía" : " fotografías") + " · Toca una para ampliarla";
+      detailGallery.innerHTML = activeGalleryImages.map((src,i)=>`<button class="detail-photo" type="button" data-index="${i}" aria-label="Ampliar foto ${i+1}"><img src="${src}" alt="${product.name} - foto ${i+1}" loading="lazy"></button>`).join("");
+      detail.classList.add("open");
       document.body.style.overflow = "hidden";
     }
-
-    function closeLightbox(){
-      lightbox.classList.remove("open");
-      lightboxImage.src = "";
-      galleryThumbnails.innerHTML = "";
-      document.body.style.overflow = "";
-    }
-
-    // Abre la galería del producto incluso después de aplicar filtros.
+    function closeDetail(){detail.classList.remove("open");closeViewer();document.body.style.overflow="";}
+    function openViewer(index){if(!activeGalleryImages.length)return;activeGalleryIndex=(index+activeGalleryImages.length)%activeGalleryImages.length;viewerImage.src=activeGalleryImages[activeGalleryIndex];viewerImage.alt=activeProduct.name+" - foto "+(activeGalleryIndex+1);photoViewer.classList.add("open");}
+    function closeViewer(){photoViewer.classList.remove("open");viewerImage.src="";}
+    function moveViewer(step){openViewer(activeGalleryIndex+step);}
     productsEl.addEventListener("click",event=>{
-      if(event.target.closest("button")) return;
-      const productCard = event.target.closest(".product");
-      if(!productCard) return;
-      const image = event.target.closest(".product-image");
-      if(!image) return;
-      const productId = Number(productCard.dataset.productId);
-      const product = products.find(p=>p.id === productId);
-      if(product) openGallery(product);
+      if(event.target.closest("button"))return;
+      const card=event.target.closest(".product");
+      if(!card || !event.target.closest(".product-image"))return;
+      const product=products.find(p=>p.id===Number(card.dataset.productId));
+      if(product)openGallery(product);
     });
-
-    galleryThumbnails.addEventListener("click",event=>{
-      const button = event.target.closest(".gallery-thumb");
-      if(button) showGalleryImage(Number(button.dataset.index));
-    });
-    document.getElementById("gallery-prev").addEventListener("click",()=>showGalleryImage(activeGalleryIndex - 1));
-    document.getElementById("gallery-next").addEventListener("click",()=>showGalleryImage(activeGalleryIndex + 1));
-    document.getElementById("lightbox-close").addEventListener("click",closeLightbox);
-    lightbox.addEventListener("click",event=>{
-      if(event.target === lightbox) closeLightbox();
-    });
+    detailGallery.addEventListener("click",event=>{const photo=event.target.closest(".detail-photo");if(photo)openViewer(Number(photo.dataset.index));});
+    document.getElementById("detail-close").addEventListener("click",closeDetail);
+    document.getElementById("detail-add").addEventListener("click",()=>{if(activeProduct){addToCart(activeProduct.id);closeDetail();}});
+    document.getElementById("viewer-close").addEventListener("click",closeViewer);
+    document.getElementById("viewer-prev").addEventListener("click",()=>moveViewer(-1));
+    document.getElementById("viewer-next").addEventListener("click",()=>moveViewer(1));
+    photoViewer.addEventListener("click",event=>{if(event.target===photoViewer)closeViewer();});
+    let touchStartX=0;
+    photoViewer.addEventListener("touchstart",event=>{touchStartX=event.changedTouches[0].screenX;},{passive:true});
+    photoViewer.addEventListener("touchend",event=>{const delta=event.changedTouches[0].screenX-touchStartX;if(Math.abs(delta)>45)moveViewer(delta<0?1:-1);},{passive:true});
     document.addEventListener("keydown",event=>{
-      if(!lightbox.classList.contains("open")) return;
-      if(event.key === "Escape") closeLightbox();
-      if(event.key === "ArrowLeft") showGalleryImage(activeGalleryIndex - 1);
-      if(event.key === "ArrowRight") showGalleryImage(activeGalleryIndex + 1);
+      if(photoViewer.classList.contains("open")){if(event.key==="Escape")closeViewer();if(event.key==="ArrowLeft")moveViewer(-1);if(event.key==="ArrowRight")moveViewer(1);}
+      else if(detail.classList.contains("open")&&event.key==="Escape")closeDetail();
     });
 
     // Formatea los precios como pesos colombianos.
